@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Environment Classification System — Problem Statement 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="navbar">
+      <div class="navbar-brand">
+        <div class="brand-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Problem Statement 6 · Task Environment Studio</span>
+        </div>
+        <h1>AI Environment Classification System</h1>
+      </div>
+
+      <nav class="nav-links" role="tablist" aria-label="Workspace sections">
+        <button class="nav-link is-active" role="tab" aria-selected="true" data-section="overview" type="button">
+          <span class="nav-idx">01</span>
+          <span>Overview &amp; Rubric</span>
+        </button>
+        <button class="nav-link" role="tab" aria-selected="false" data-section="testsuite" type="button">
+          <span class="nav-idx">02</span>
+          <span>Test Suite &amp; Answer Key</span>
+        </button>
+        <button class="nav-link" role="tab" aria-selected="false" data-section="classifier" type="button">
+          <span class="nav-idx">03</span>
+          <span>Custom Classifier</span>
+        </button>
+        <button class="nav-link" role="tab" aria-selected="false" data-section="report" type="button">
+          <span class="nav-idx">04</span>
+          <span>Export Report</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="sections-stage">
+      <!-- SECTION 1: Overview & Rubric -->
+      <section id="section-overview" class="view-section is-active" role="tabpanel" aria-label="Overview and Rubric">
+        <div class="hero-panel surface-card">
+          <div class="hero-copy">
+            <span class="eyebrow-tag">Russell &amp; Norvig · PEAS Environment Analysis</span>
+            <h2>Structured 5-Dimension Environment Classification</h2>
+            <p>
+              Classify any AI task environment across five canonical axes—Observability, Determinism, Episodic vs. Sequential, Static vs. Dynamic, and Discrete vs. Continuous—with deterministic rule matching, conflict resolution, and transparent assumption tracking.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-amber" data-jump="testsuite" type="button">Explore Test Suite</button>
+              <button class="btn btn-outline" data-jump="classifier" type="button">Open Custom Classifier</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-val">5</span>
+              <span class="stat-lbl">Canonical Axes</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">5</span>
+              <span class="stat-lbl">Benchmark Cases</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">100%</span>
+              <span class="stat-lbl">Rule Transparency</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card section-card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow-tag">Decision Matrix</span>
+              <h3>Classification Rules &amp; Heuristic Triggers</h3>
+            </div>
+            <div class="filter-bar" id="matrixFilterGroup" role="group" aria-label="Filter rubric dimension"></div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Classification</th>
+                  <th>Canonical Decision Rule</th>
+                  <th>Heuristic Cues</th>
+                </tr>
+              </thead>
+              <tbody id="rubricMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Test Suite & Answer Key -->
+      <section id="section-testsuite" class="view-section is-hidden" role="tabpanel" aria-label="Test Suite and Answer Key">
+        <div class="surface-card section-card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow-tag">Verified Scenarios &amp; Edge Cases</span>
+              <h2>Test Suite &amp; Answer Key</h2>
+            </div>
+
+            <div class="head-controls">
+              <label class="toggle-switch" for="answerKeyToggle">
+                <span>Answer Key</span>
+                <input id="answerKeyToggle" type="checkbox" checked />
+                <span class="switch-slider" aria-hidden="true"></span>
+              </label>
+              <button id="resetQuizBtn" class="btn btn-ghost btn-sm is-hidden" type="button">Reset Picks</button>
+            </div>
+          </div>
+
+          <div class="preset-tabs" role="tablist" aria-label="Benchmark scenarios">
+            <button class="preset-card-tab is-active" role="tab" aria-selected="true" data-preset="chess" type="button">
+              <span class="preset-code">01</span>
+              <span>Chess</span>
+            </button>
+            <button class="preset-card-tab" role="tab" aria-selected="false" data-preset="driving" type="button">
+              <span class="preset-code">02</span>
+              <span>Autonomous Driving</span>
+            </button>
+            <button class="preset-card-tab" role="tab" aria-selected="false" data-preset="crossword" type="button">
+              <span class="preset-code">03</span>
+              <span>Crossword</span>
+            </button>
+            <button class="preset-card-tab" role="tab" aria-selected="false" data-preset="vacuum" type="button">
+              <span class="preset-code">04</span>
+              <span>Vacuum World</span>
+            </button>
+            <button class="preset-card-tab" role="tab" aria-selected="false" data-preset="ambiguous" type="button">
+              <span class="preset-code">05</span>
+              <span>Ambiguous Scenario</span>
+            </button>
+          </div>
+
+          <div class="scenario-overview-grid">
+            <div class="inset-panel">
+              <span class="micro-label">Environment Description</span>
+              <p id="presetDescription"></p>
+            </div>
+            <div class="inset-panel">
+              <span class="micro-label">Assumed Model &amp; Caveats</span>
+              <p id="presetDomain"></p>
+              <p id="presetCaveat" class="sub-note"></p>
+            </div>
+          </div>
+
+          <div id="presetDiagnosticBox" class="status-banner"></div>
+
+          <div class="tag-strip-row">
+            <div id="presetBadgesSummary" class="tag-strip"></div>
+            <span id="quizScoreLabel" class="mono-chip"></span>
+          </div>
+
+          <div id="presetDimensionsGrid" class="dimensions-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Custom Classifier -->
+      <section id="section-classifier" class="view-section is-hidden" role="tabpanel" aria-label="Custom Classifier">
+        <div class="classifier-split">
+          <div class="surface-card section-card">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow-tag">Interactive Analyzer</span>
+                <h2>Custom Scenario Input</h2>
+              </div>
+              <label class="toggle-switch" for="assumptionModeToggle">
+                <span>Ambiguity / Assumptions</span>
+                <input id="assumptionModeToggle" type="checkbox" checked />
+                <span class="switch-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="input-block">
+              <div class="input-label-row">
+                <label class="micro-label" for="customInput">Describe the Task Environment</label>
+                <button id="loadExampleBtn" class="text-action" type="button">Load sample</button>
+              </div>
+              <textarea
+                id="customInput"
+                rows="5"
+                placeholder="Describe sensor visibility, transition certainty, multi-step impact, real-time changes, and discrete vs. continuous states/actions..."
+              ></textarea>
+            </div>
+
+            <div class="toggles-block">
+              <div class="input-label-row">
+                <span class="micro-label">Quick Attribute Toggles</span>
+                <button id="clearChipsBtn" class="text-action" type="button">Clear toggles</button>
+              </div>
+              <div id="propertyChipsContainer" class="chip-groups"></div>
+            </div>
+
+            <div class="button-row">
+              <button id="classifyNowBtn" class="btn btn-amber" type="button">Classify Environment</button>
+              <button id="resetCustomBtn" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="surface-card section-card">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow-tag">Rule-Engine Output</span>
+                <h2>5-Dimension Classification &amp; Justifications</h2>
+              </div>
+              <span id="customMatchMeta" class="mono-chip"></span>
+            </div>
+
+            <div id="customDiagnosticBox" class="status-banner"></div>
+            <div id="customDimensionsGrid" class="dimensions-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Export Report -->
+      <section id="section-report" class="view-section is-hidden" role="tabpanel" aria-label="Export Report">
+        <div class="surface-card section-card">
+          <div class="section-head no-print">
+            <div>
+              <span class="eyebrow-tag">Compiled Output</span>
+              <h2>Export Classification Report</h2>
+            </div>
+            <div class="button-row compact">
+              <button id="copyReportBtn" class="btn btn-amber" type="button">Copy Report</button>
+              <button id="printReportBtn" class="btn btn-outline" type="button">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div id="reportPreviewContainer" class="report-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
